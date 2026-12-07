@@ -1,0 +1,166 @@
+{
+  "selected_utc": "2026-11-09T04:22:59.155999+00:00",
+  "selected": {
+    "mnist": {
+      "fedavg": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9343169125614738,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9343169125614738,
+        "tuning_identity": "5103416f326ac91ddf40c43a320566219ad3bd88bf5019b1fd24f5aa20150a3c"
+      },
+      "fedprox": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9337334333583396,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9337334333583396,
+        "tuning_identity": "f74a0a97ae9d81884b6f49633cc0e829fe5463ff2bbe940d980337dccea0f933"
+      },
+      "scaffold": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9356505793114945,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9356505793114945,
+        "tuning_identity": "622492c2b019c783e17645423cfd903e205e317ffb95aa4f04806730add446e4"
+      },
+      "dgc": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9582395598899724,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9582395598899724,
+        "tuning_identity": "bf2651a111b335a1a6d1b7deecf069270fc662e95dc29e7c8b10d9031c268391"
+      },
+      "fixed_topk": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9252313078269567,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9252313078269567,
+        "tuning_identity": "6c537eec02e7c320d2eeeb6bf4d444bb016bc26d4067af5a376466c09916e974"
+      },
+      "prior": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8523797616070684,
+        "personalized_validation_accuracy": 0.8664666166541636,
+        "selection_score": 0.8664666166541636,
+        "tuning_identity": "4b883079b87f9a8220a4f8e9c81e6d00928d1bee9b5eb945cf0aa7742bc39eb9"
+      },
+      "feddst": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9154788697174293,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9154788697174293,
+        "tuning_identity": "2525c9c4b2251060ddeb4065820100690c75591cd0043ebb7f3b71c8f0255bd6"
+      },
+      "proposed": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9282320580145036,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9282320580145036,
+        "tuning_identity": "4e85ce3e3423c96fb1bfd210faae8062658a9ef503034d6ff507e1b89adfba77"
+      },
+      "fixed_topk_ef": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9326498291239477,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9326498291239477,
+        "tuning_identity": "626105c5881a6ae7e9734143623e532e30f25135c76768327aa995b5af1168bd"
+      },
+      "scheduled_topk_ef": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9317329332333083,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9317329332333083,
+        "tuning_identity": "9e67558c04dcd47e2bea0b278b85549e11e8df97a41be91dd5922278beb69cab"
+      },
+      "gap_sample": {
+        "lr": 0.1,
+        "validation_accuracy": 0.9288988913895141,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.9288988913895141,
+        "tuning_identity": "64f79e1c3a17785cee01d3e06ccaf73d4ac788241eca82dede88ee5cc8f12ed4"
+      }
+    },
+    "fmnist": {
+      "fedavg": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8254418139379793,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8254418139379793,
+        "tuning_identity": "fc3ccd942898bae4b699e7f1a9b5afd847e9e53b231f4eed93efd0badc7fa6c7"
+      },
+      "fedprox": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8247749249749917,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8247749249749917,
+        "tuning_identity": "fca6f8a88f259d194ecd2cad86f23b85b8013f5d96c90063ebb391582d43f00b"
+      },
+      "scaffold": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8296932310770256,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8296932310770256,
+        "tuning_identity": "f7e0171d4b68a9bfaea197973aec32c9f341371d1a045eddd16cb73d6609e655"
+      },
+      "dgc": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8417805935311771,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8417805935311771,
+        "tuning_identity": "7cbe1d9a0a366c271bc12d64b7c751530e6310c7e06d83e4fadd9d94433a9a64"
+      },
+      "fixed_topk": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8100200066688896,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8100200066688896,
+        "tuning_identity": "2dad3dedfe0526ccf554701f2952de80dbc04032f5bac169999211d227ec7f5f"
+      },
+      "prior": {
+        "lr": 0.1,
+        "validation_accuracy": 0.7170723574524842,
+        "personalized_validation_accuracy": 0.7759253084361454,
+        "selection_score": 0.7759253084361454,
+        "tuning_identity": "796807a8d87423a34773cbf79374a43a9dde47d399e132de08224a9ddd893a73"
+      },
+      "feddst": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8046848949649883,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8046848949649883,
+        "tuning_identity": "04e3f39aaef7ae947566a547ec3c0f568f68cc4fb7fb8b4e6c0ded8fc2e30d95"
+      },
+      "proposed": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8138546182060686,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8138546182060686,
+        "tuning_identity": "6b49882d61930480f49b71e220afc6a72a7241dca4f6278bead5446f7d10ebbe"
+      },
+      "fixed_topk_ef": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8212737579193065,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8212737579193065,
+        "tuning_identity": "b2c7892a2bd0eac6a38e0099e65bcef0aa4a9553a202349710996a2b4a27cfc2"
+      },
+      "scheduled_topk_ef": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8230243414471491,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8230243414471491,
+        "tuning_identity": "d21b9be2367d174958e682e8cb72d6b75a650763d67ba20d2bed11398ff43c5a"
+      },
+      "gap_sample": {
+        "lr": 0.1,
+        "validation_accuracy": 0.8142714238079359,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.8142714238079359,
+        "tuning_identity": "ef9da402a8bdf54373c05de6b7b0b5380165f1df25613d0531892b6191f0131a"
+      }
+    }
+  },
+  "criterion": "Highest FINAL size-weighted client-holdout accuracy (personalized for PRIOR, global otherwise); lower LR breaks ties; no test access",
+  "failed_candidates": [],
+  "official_test_accessed_in_tuning": false
+}

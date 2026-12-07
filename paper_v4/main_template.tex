@@ -1,0 +1,235 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\definecolor{fqblue}{HTML}{2A78D6}\definecolor{fqgray}{HTML}{5F5E5A}\definecolor{fqorange}{HTML}{EB6834}
+\definecolor{fqgreen}{HTML}{1BAF7A}\definecolor{fqviolet}{HTML}{6250D6}
+\newtheorem{proposition}{Proposition}
+\newcommand{\fq}{FedQuarter}
+\newcommand{\ours}{GA-TopK}
+\newcommand{\oursgw}{GA-TopK-GW}
+\newcommand{\topk}{Top-$K$}
+\newcommand{\PH}{\textcolor{red}{PH}}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{FedQuarter: Quartering Two-Way Communication in Federated Learning with Half-Precision Exchanges and Half as Many Rounds}
+
+\author{\IEEEauthorblockN{Narasimhan H}
+\IEEEauthorblockA{School of Computer Science and Engineering (SCOPE)\\
+VIT Vellore, India\\
+narasimhan.h2025@vitstudent.ac.in}
+\and
+\IEEEauthorblockN{Rhymend Uthariaraj V}
+\IEEEauthorblockA{School of Computer Science and Engineering (SCOPE)\\
+VIT Vellore, India\\
+rhymend.uv@vit.ac.in}}
+
+\maketitle
+
+\begin{abstract}
+In federated learning (FL), the model travels to the clients and back in every round, yet most compression methods shrink only the upload. We propose \fq{}, a simple method that halves both the bytes per value and the number of exchanges. Both directions carry half-precision values, the server keeps the rounded model it broadcasts, and rounds are half as many but twice as long. \fq{} therefore sends a quarter of FedAvg's two-way traffic with the same local computation and no per-client state. %%ABS_RESULTS%% Finally, we show why adaptive uplink sparsification cannot match \fq{}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+federated learning, communication overhead, half precision, local updates, two-way compression, Top-$K$ sparsification, error feedback
+\end{IEEEkeywords}
+
+\section{Introduction}
+Federated learning (FL) lets many sites train one model without moving their data~\cite{mcmahan2017fedavg}. It has been deployed for visual monitoring~\cite{liu2020fedvision} and is widely studied for connected sensing systems~\cite{nguyen2021fliot}, whose links are often slow or shared. In every round, each participating site downloads the global model and sends back an update, so communication is often the main cost.
+
+Most communication-efficient FL methods compress the upload, typically by sending only the largest coordinates of each update and carrying the rest forward with error feedback (EF)~\cite{stich2018sparsified,karimireddy2019ef}. But the upload is only half of the exchange. With dense 32-bit downloads and a 4-byte index per kept value, keeping a fraction $\bar k$ of the coordinates still costs $1/2+\bar k$ of a dense exchange, so uplink-only sparsification cannot even halve the traffic, and upload compression ratios overstate the savings.
+
+We propose \fq{}, which reduces both directions. It exchanges IEEE half-precision values both ways, with the server keeping the rounded model it broadcasts, and runs twice as many local steps in half as many rounds, so local computation is unchanged. It thus sends a quarter of FedAvg's two-way traffic without indices, calibration, or per-client state. Our contributions are:
+\begin{itemize}
+\item \fq{} and a byte-level model of two-way traffic that explains why it beats uplink-only compression (Section~\ref{sec:method});
+\item %%INTRO_COMPARISON%% (Sections~\ref{sec:setup}--\ref{sec:results});
+\item ablations, an 8-bit study, a 100-client test, and a rerun at better-tuned rates (Sections~\ref{sec:ablation}--\ref{sec:rate});
+\item an analysis of why adapting the uplink to each client's update size (\ours{}, \oursgw{}) cannot compete (Sections~\ref{sec:analysis} and~\ref{sec:adaptive}).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.5mm,width=1.2mm]}, line join=round,
+  op/.style={draw=#1, fill=white, rounded corners=1pt, align=center, inner sep=1.7pt},
+  op/.default=fqblue!75!black,
+  num/.style={circle, fill=fqblue!85!black, text=white, font=\fontsize{5.2}{6}\selectfont\bfseries, inner sep=0pt, minimum size=2.7mm},
+  ptitle/.style={font=\footnotesize\bfseries, anchor=base west},
+  rowlab/.style={anchor=east, align=right, inner sep=1pt},
+  note/.style={font=\tiny, text=black!60, align=center}]
+% ------------------------------------------------------------------ (a) one round
+\node[ptitle] at (0,2.9) {(a) One \fq{} round $t$ of $T/2$};
+\draw[fqblue!75!black, fill=fqblue!7, rounded corners=2pt] (0,0) rectangle (4.3,2.7);
+\node[font=\scriptsize\bfseries, text=fqblue!55!black] at (2.15,2.49) {Server};
+\node[op, text width=3.9cm] (s1) at (2.15,1.86) {broadcast $\mathrm{h}(w^t)$ and keep the\\decoded copy $\hat w^t$ as the server state};
+\node[op, text width=3.9cm] (s2) at (2.15,0.58) {$w^{t+1}=\hat w^t+\sum_{i\in S_t}a_i\,\mathrm{dec}(u_i^t)$\\with sample weights $a_i\propto n_i$};
+\draw[->, fqblue!75!black] (s2.north) -- node[right=1pt, note, align=left] {next round} (s1.south);
+\node[num, xshift=-0.45mm, yshift=0.45mm] at (s1.north west) {1};
+\node[num, xshift=-0.45mm, yshift=0.45mm] at (s2.north west) {4};
+\foreach \o in {0.2,0.1}
+  \draw[fqgray!50, fill=white, rounded corners=2pt] (6.15+\o,\o) rectangle (10.0+\o,2.7+\o);
+\draw[fqgray!90, fill=fqgray!5, rounded corners=2pt] (6.15,0) rectangle (10.0,2.7);
+\node[font=\scriptsize\bfseries, text=fqgray!95!black] at (8.08,2.49) {Site $i\in S_t$ \normalfont($K$ of $N$ active)};
+\node[cylinder, shape border rotate=90, aspect=0.22, draw=fqgray!90, fill=white, minimum width=0.62cm, minimum height=0.66cm,
+      inner sep=0pt] (data) at (6.66,1.27) {$\mathcal D_i$};
+\node[note, below=1pt of data] {data stay\\[-1pt]local};
+\node[op=fqgray!90, text width=2.45cm] (c1) at (8.62,1.86) {$2E$ local SGD steps\\from $\hat w^t$, giving $v_i$};
+\node[op=fqgray!90, text width=2.45cm] (c2) at (8.62,0.58) {encode the update\\$u_i^t=\mathrm{h}(v_i-\hat w^t)$\\[-0.5pt]{\tiny\color{black!60}(8-bit in \fq{}-8)}};
+\draw[->, fqgray!90] (c1) -- (c2);
+\draw[->, fqgray!90, densely dotted] (data.north east) -- (c1.west);
+\node[num, xshift=-0.45mm, yshift=0.45mm] at (c1.north west) {2};
+\node[num, xshift=-0.45mm, yshift=0.45mm] at (c2.north west) {3};
+\draw[->, very thick, fqblue] (4.3,1.86) -- node[above=0.5pt, align=center, text=black] {FP16 model\\[-0.5pt]$24+2d$ bytes} (6.15,1.86);
+\draw[->, very thick, fqblue] (6.15,0.58) -- node[below=0.5pt, align=center, text=black] {FP16 update\\[-0.5pt]$24+2d$ bytes} (4.3,0.58);
+\node[note] at (5.22,1.22) {server and sites\\[-1pt]hold the same $\hat w^t$};
+% ------------------------------------------------------------------ (b) schedules
+\node[ptitle] at (10.7,2.9) {(b) Exchanges and bytes per value};
+\fill[fqgray] (13.25,2.56) rectangle +(0.07,0.18);
+\node[anchor=west, note] at (13.34,2.65) {exchange, height $\propto$ bytes};
+\fill[fqgray!30] (15.75,2.61) rectangle +(0.3,0.09);
+\node[anchor=west, note] at (16.07,2.65) {local steps};
+\node[font=\tiny\bfseries, text=black!70] at (17.68,2.65) {traffic};
+\newcommand{\schedrow}[7]{%
+  \pgfmathsetmacro{\rw}{3.8/#3}%
+  \foreach \k in {1,...,#3} {%
+    \pgfmathsetmacro{\xs}{13.25+(\k-1)*\rw}%
+    \fill[#2] (\xs,#1) rectangle +(0.075,#4);
+    \fill[#2!28] (\xs+0.1,#1) rectangle +(\rw-0.275,0.09);
+    \fill[#2] (\xs+\rw-0.155,#1) rectangle +(0.075,#5);
+  }%
+  \draw[black!35] (13.2,#1) -- (17.1,#1);
+  \node[rowlab] at (13.15,#1+0.11) {#6};
+  \node[font=\scriptsize] at (17.68,#1+0.11) {#7};}
+\schedrow{1.96}{fqgray}{4}{0.32}{0.32}{FedAvg\\[-1.5pt]{\tiny\color{black!60}$T$ rounds of $E$ steps, 32-bit}}{1}
+\schedrow{1.48}{fqorange}{4}{0.16}{0.16}{FP16 only\\[-1.5pt]{\tiny\color{black!60}$T$ rounds of $E$ steps, 16-bit}}{1/2}
+\schedrow{1.0}{fqgreen}{2}{0.32}{0.32}{Half rounds only\\[-1.5pt]{\tiny\color{black!60}$T/2$ rounds of $2E$ steps, 32-bit}}{1/2}
+\schedrow{0.52}{fqblue}{2}{0.16}{0.16}{\textbf{\fq{}}\\[-1.5pt]{\tiny\color{black!60}$T/2$ rounds of $2E$ steps, 16-bit}}{\textbf{1/4}}
+\schedrow{0.04}{fqviolet}{2}{0.16}{0.08}{\textbf{\fq{}-8}\\[-1.5pt]{\tiny\color{black!60}as \fq{}, 8-bit uploads}}{\textbf{3/16}}
+\end{tikzpicture}
+\caption{\fq{}. (a) In each of $T/2$ rounds the server broadcasts its model in half precision and keeps the decoded copy as its state (1); each active site runs $2E$ local SGD steps (2) and uploads its update in half precision (8 bits with block scales in \fq{}-8) (3); the server adds the sample-weighted mean of the decoded updates (4). (b) Traffic relative to FedAvg, from (2).}
+\label{fig:arch}
+\end{figure*}
+
+\section{Related Work}
+\textit{Compression.} QSGD quantizes gradients~\cite{alistarh2017qsgd}, FedPAQ combines quantized uploads with periodic averaging~\cite{reisizadeh2020fedpaq}, and half precision is standard in deep-network training~\cite{micikevicius2018mixed}. Sparsification sends a subset of the coordinates while EF accumulates the rest~\cite{stich2018sparsified,karimireddy2019ef,li2023effl}. DGC adds momentum correction and warm-up~\cite{lin2018dgc}, AdapTop-K schedules sparsity under a total budget~\cite{ruan2023adaptopk}, Accordion switches the compression level by gradient norm~\cite{agarwal2021accordion}, and FedCG couples compression with client selection~\cite{jiang2022fedcg}. A few schemes also compress the downlink: DoubleSqueeze compensates errors at both ends~\cite{tang2019doublesqueeze}, STC sparsifies and ternarizes both directions~\cite{sattler2020stc}, and Artemis handles partial participation~\cite{philippenko2020artemis}. FedDST trains sparse models with evolving masks~\cite{bibikar2022feddst}.
+
+\textit{Frequency, drift, and weighting.} Local SGD synchronizes less often~\cite{stich2019localsgd}. FedProx adds a proximal term~\cite{li2020fedprox}, SCAFFOLD corrects drift with control variates~\cite{karimireddy2020scaffold}, and FedNova normalizes local progress~\cite{wang2020fednova}, while FedLAW learns aggregation weights~\cite{li2023fedlaw}, FedCW selects clients by distance from the global model~\cite{wu2026fedcw}, gap-aware SGD penalizes stale gradients~\cite{barkai2020gap}, and PRIOR personalizes local priors~\cite{shi2023prior}. FedPAQ is the closest to our work, but \fq{} rounds both directions around a synchronized server state; Section~\ref{sec:int8} compares the two.
+
+\section{FedQuarter}\label{sec:method}
+\subsection{Algorithm}
+Client $i$ holds $n_i$ examples, and we minimize $F(w)=\sum_ip_if_i(w)$ with $p_i=n_i/\sum_jn_j$. FedAvg runs $T$ rounds of $E$ local SGD steps. \fq{} (Fig.~\ref{fig:arch}) runs $T/2$ rounds of $2E$ steps, so the total number of local steps is unchanged, and sends every value in IEEE half precision, written $\mathrm{h}(\cdot)$ (round to nearest, unit roundoff $u=2^{-11}$). The server stores the decoded broadcast $\hat w^t=\mathrm{h}(w^t)$ and adds the decoded mean update to it, so its state always equals what the sites received plus their averaged corrections. Each value is rounded once per round, with relative error at most $u$ in the normal range. The encoder rejects values outside the half-precision range, so an overflow shows up as a failed run, not as silent infinities.
+
+\textit{\fq{}-8.} Since updates are averaged across sites, the uplink tolerates coarser values. \fq{}-8 keeps the FP16 broadcast but uploads 8-bit integers with one 4-byte scale ($\max|x|/127$) per block of 512 values. The rounding is stochastic, so the decoded update is unbiased, and no client state is needed.
+\subsection{Two-Way Traffic}
+We serialize every packet and decode it before use. Every packet starts with a 24-byte header; a 32-bit value or index takes four bytes, and a 16-bit value two:
+\begin{equation}
+\begin{aligned}
+&D_{32}=24+4d,\quad D_{16}=24+2d,\quad U_{\mathrm{sparse}}=24+8q,\\
+&D_{8}=24+d+4\lceil d/512\rceil,\quad U_{\mathrm{gap}}=32+8q,
+\end{aligned}
+\end{equation}
+for $d$ parameters and $q$ retained coordinates. Ignoring headers, scales, and setup, the traffic relative to FedAvg is
+\begin{equation}
+\begin{aligned}
+&\rho_{\text{\fq{}}}=\tfrac14,\qquad\rho_{\text{\fq{}-8}}=\tfrac{3}{16},\qquad\rho_{\text{FP16}}=\rho_{\text{half}}=\tfrac12,\\
+&\rho_{\text{sparse}}=\tfrac12+\bar k,\qquad\rho_{\text{sparse, FP16 down}}=\tfrac14+\bar k,
+\end{aligned}
+\end{equation}
+for \fq{}, \fq{}-8, FP16 or half rounds alone, uplink sparsity with EF, and a sparse uplink with an FP16 downlink, independent of $d$.
+
+\section{Why Not Adapt the Uplink?}\label{sec:analysis}
+One alternative is to adapt the uplink sparsity per client. \ours{} keeps $k_i^t=\max\{k_{\min},k_0e^{-\gamma G_i^t}\}$ of client $i$'s coordinates, where the gap $G_i^t=\sum_\ell\|\Delta_{i,\ell}^t\|_2$ measures its update ($k_0=0.1$, $k_{\min}=0.01$, $\gamma$ set once by an $N(4d+64)$-byte probe), with EF and a proximal term; \oursgw{} also aggregates with $a_i^t\propto n_ie^{-\tau G_i^t}$ ($\tau=1$). By (2), both stay above half of FedAvg's traffic. Gap weighting also changes where training converges. For quadratic clients $f_i(v)=(v-c_i)^{\top}H(v-c_i)/2$, local steps return $v_i=w+A(c_i-w)$ with $0\prec A\preceq I$, and with $y=Aw$, $z_i=Ac_i$, and $r_i=\|y-z_i\|_2$, a weighted round moves $y$ by $A(\bar z-y)$ toward $\bar z=\sum_ip_ie^{-\tau r_i}z_i/\sum_ip_ie^{-\tau r_i}$. Like mean shift~\cite{comaniciu2002meanshift}, it seeks a weighted mode of the client optima rather than their mean.
+
+\begin{proposition}[Instability]\label{prop:unstable}
+If $\|z_i\|_2=r>0$ for all $i$ and $\sum_ip_iz_i=0$, so the intended minimizer is $y=0$, let $C=\sum_ip_iz_iz_i^{\top}$. Then $y=0$ is locally attracting if $\tau\lambda_{\max}(C)/r<1$ and unstable if $\tau\lambda_{\max}(C)/r>1$. With sample weights ($a_i=p_i$), $w^+-\bar c=(I-A)(w-\bar c)$ contracts to $\bar c=\arg\min F$.
+\end{proposition}
+
+\textit{Proof sketch.} At $y=0$ the Jacobian $I-A+(\tau/r)AC$ is similar to $I-A^{1/2}[I-(\tau/r)C]A^{1/2}$, whose eigenvalues lie in $[0,1)$ exactly when $\tau\lambda_{\max}(C)/r<1$.
+
+\section{Experimental Setup}\label{sec:setup}
+\textit{Data, models, and local work.} %%SETUP_DATA%%
+
+\textit{Baselines and ablations.} The dense baselines are FedAvg, FedProx, SCAFFOLD, PRIOR's global model, DGC, which synchronizes after every local step, and FedPAQ, which we run with \fq{}-8's 8-bit uploads, 32-bit downloads, and \fq{}'s schedule. The sparse ones are plain \topk{} (10\%, no EF), Fixed-10-EF, Scheduled-EF (15\%, 5\%, and 15\% retention over the first quarter, middle half, and last quarter), \ours{}, \oursgw{}, and Matched-EF, which runs \topk{} with EF at \oursgw{}'s mean retention (%%SETUP_MATCHED%%) as a control for adaptivity. We also run FedDST at 50\% sparsity and at 80\% with packed masks resent only when they change, and a stateful 8-bit scheme in both directions (Section~\ref{sec:int8}). The ablations are FP16 alone (32-bit computation, 16-bit exchanges, full schedule), half rounds alone ($2E$ steps, $T/2$ rounds, 32-bit exchanges), quarter rounds alone ($4E$ steps, $\lfloor T/4\rfloor$ rounds, 32-bit exchanges), and Matched-EF with an FP16 downlink, which replaces \fq{}'s round halving with a sparse uplink.
+
+\textit{Tuning.} %%SETUP_TUNING%%
+
+\textit{Budgets and statistics.} Our main metric is the last evaluated test accuracy whose cumulative two-way traffic, setup included, stays within 25\% or 50\% of FedAvg's full-schedule traffic (no interpolation; 1\,MiB $=2^{20}$ bytes). %%SETUP_SEEDS%% Paired differences use shared seeds and partitions, with 95\% $t$ intervals and exact sign-flip tests, whose smallest two-sided $p$ with five pairs is 0.0625. If a run fails numerically (nonfinite loss), we report the failure rather than a mean over the other runs.
+
+\textit{Execution and verification.} %%SETUP_VERIFY%% Code, logs, and run ledgers: \textcolor{red}{[repository URL]}.
+
+%%TABLE_MAIN%%
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_traffic.pdf}
+\caption{%%FIG_CAPTION%%}
+\label{fig:traffic}
+\end{figure*}
+
+\section{Results}\label{sec:results}
+\subsection{Accuracy at Matched Budgets}
+%%RES_MAIN%%
+
+%%RES_TARGET%%
+
+%%TABLE_TARGET%%
+
+\subsection{Ablations and Final Accuracy}\label{sec:ablation}
+%%RES_ABL%%
+
+%%TABLE_ABL%%
+
+\subsection{How Low Can Precision Go?}\label{sec:int8}
+%%RES_INT8%%
+
+\subsection{Scale Check}\label{sec:scale}
+%%RES_SCALE%%
+
+\begin{table}[t]
+\centering
+\caption{%%SCALE_CAPTION%%}
+\label{tab:scale}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Traffic & 25\% & 50\% & Final\\
+\midrule
+%%SCALEROWS%%
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rate Sensitivity}\label{sec:rate}
+%%RES_RATE%%
+
+%%TABLE_RATE%%
+
+\subsection{Adaptive Uplink Alternatives}\label{sec:adaptive}
+%%RES_ADAPT%%
+
+\textit{Stability.} %%RES_STAB%%
+
+\section{Discussion and Limitations}\label{sec:discussion}
+\textit{When to use \fq{}.} %%DISC_WHEN%% None of the components is new, half precision and FedPAQ-style periodic averaging among them; our contribution is their combination around a synchronized server state, tested with full two-way accounting.
+
+\textit{Limitations.} %%LIMITS%% Doubling the local work may hurt under stronger heterogeneity than the Dirichlet(0.5) label skew we test. Clients are assumed benign, and bytes stand in for latency and energy. %%LIMIT_RATES%% Except for quarter rounds alone, no configuration's schedule was shortened to fit the 25\% budget. Most baselines have three seeds, and \fq{}, its 8-bit variants, Matched-EF with an FP16 downlink, quarter rounds alone, and FedPAQ were added after the other results were known. Finally, unlike in their original evaluations, FedDST uses uniform layer densities and a random initial mask, DGC synchronizes per step, FedPAQ uses our 8-bit code instead of QSGD, and PRIOR is scored by its global model.
+
+\section{Conclusion}
+%%CONCLUSION%%
+
+\section*{Acknowledgment}
+The authors thank Vellore Institute of Technology for supporting this work. OpenAI ChatGPT and Codex were used to develop and revise the experiment, analysis, and plotting code, execute the earlier runs, and assist earlier drafts. Anthropic Claude was used to audit the code against the paper, add the 8-bit codec to the authors' runner, execute the later runs, recompute every reported number from the raw run records, draw the figures, and draft and revise the text of this version. The authors reviewed all AI-assisted content and take full responsibility for this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

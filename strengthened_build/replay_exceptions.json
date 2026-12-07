@@ -1,0 +1,48 @@
+{
+  "status": "observed_and_disclosed",
+  "source_sha256": "e83dbc4f82efeb91308d0d463d14a33d604c0af518e10ff0b354f0746a576b36",
+  "cases": [
+    {
+      "identity": "65aeba304ee93b9ec11cf2970c85de0eed30edabe3cdff9c52c5225dcd8fe488",
+      "model_sha256": "cfd51e797020342ba1aa522812bc5717f6648d52792e9511ae12324f3c8825bc",
+      "directory": "strengthened_study/main/runs/dgc_cifar100_lenet_65aeba304ee93b9e",
+      "changes": [
+        {
+          "scope": "official_test",
+          "n": 10000,
+          "recorded_correct": 3176,
+          "replayed_correct": 3175
+        }
+      ]
+    },
+    {
+      "identity": "6e3c54e1d6bed764cb4671e18c43220747501d53200486056fdb82b18f68b5f9",
+      "model_sha256": "9c7279d05529a3488f1094ab51a88ff330cb80cf6b827b191e970f9371f42cd3",
+      "directory": "strengthened_study/main/runs/dgc_cifar100_lenet_6e3c54e1d6bed764",
+      "changes": [
+        {
+          "scope": "client_holdout",
+          "client": 0,
+          "n": 1296,
+          "recorded_correct": 333,
+          "replayed_correct": 332
+        }
+      ]
+    },
+    {
+      "identity": "99e4542c0d946462c4e551f7ad4ea4c06ef0c0a2ea38ce7f6b1239d62456dc18",
+      "model_sha256": "ac2394e395cee7af5262e9700a02e577ab71de37a3f29b9b35e0ff093848ba70",
+      "directory": "strengthened_study/gray/main/runs/dgc_mnist_mlp_99e4542c0d946462",
+      "changes": [
+        {
+          "scope": "client_holdout",
+          "client": 5,
+          "n": 1548,
+          "recorded_correct": 1505,
+          "replayed_correct": 1504
+        }
+      ]
+    }
+  ],
+  "decision": "Retain original and independently replayed scores. These three observed model/count pairs are explicitly disclosed; no generic tolerance, retuning, or score substitution is used."
+}

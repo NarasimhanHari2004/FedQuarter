@@ -1,0 +1,53 @@
+{
+  "version": "review-recovered-v8",
+  "old_results_seen": true,
+  "excluded_lost_local_phase": true,
+  "runner_sha256": "c941a9be7258b714d42722ab7ab53e49e48aefad4ee02388a7e05002e674c1e1",
+  "launcher_sha256": "0782dbd2cb62d59b62d0da72aebaa6b26e43f6232ddaac96c6b1b9e431af6b8c",
+  "datasets": [
+    "mnist",
+    "fmnist",
+    "cifar10",
+    "cifar100"
+  ],
+  "main_seeds": [
+    52,
+    53,
+    54,
+    55,
+    56
+  ],
+  "tuning_seed": 1001,
+  "budgets": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "targets": {
+    "mnist": [
+      90,
+      95,
+      97
+    ],
+    "fmnist": [
+      75,
+      80,
+      85
+    ],
+    "cifar10": [
+      40,
+      50,
+      60
+    ],
+    "cifar100": [
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "scope": "Actual application serialization and CPU simulation; no measured physical network, energy, deployment or security outcomes.",
+  "matched_retention": "Retrospective original training-coordinate means; test accuracy not used.",
+  "calibration_cost": "All startup bytes and optimizer steps included. First-active subset tested separately."
+}

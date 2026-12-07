@@ -1,0 +1,49 @@
+{
+  "dataset": "fmnist",
+  "model": "mlp",
+  "variants": [
+    "proposed",
+    "gap_sample",
+    "fixed_3_ef",
+    "fixed_10_ef",
+    "scheduled_10_ef"
+  ],
+  "seeds": [
+    62,
+    63,
+    64,
+    65,
+    66
+  ],
+  "alphas": [
+    0.1,
+    0.5
+  ],
+  "participation": [
+    0.3,
+    1.0
+  ],
+  "periods": 50,
+  "local_steps": 32,
+  "batch_size": 128,
+  "holdout_fraction": 0.2,
+  "tuning": {
+    "source": "strengthened_study/gray/selection.json, fmnist/fedprox",
+    "method": "fedprox",
+    "alpha": 0.5,
+    "participation": 1.0,
+    "seed": 1001,
+    "periods": 20,
+    "lr_candidates": [
+      0.01,
+      0.03,
+      0.1
+    ]
+  },
+  "selection": "Highest final global size-weighted client-holdout accuracy; lower LR breaks ties. Shared by all variants/conditions.",
+  "primary_endpoint": "Final official test accuracy; all 100 runs reported",
+  "primary_contrasts": "Proposed minus Gap-sample and Proposed minus Fixed-10-EF in every condition, paired by seed",
+  "uncertainty": "Mean/sample SD; pointwise paired t confidence intervals, no familywise significance claim",
+  "source_sha256": "e83dbc4f82efeb91308d0d463d14a33d604c0af518e10ff0b354f0746a576b36",
+  "batch_pipeline_sha256": "ddffb79b74d027bb0619b8d4a47a9079d6a15bcd9e23b1d4e46bea7ee0d8b79c"
+}

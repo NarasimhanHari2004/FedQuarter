@@ -1,0 +1,66 @@
+[
+ {
+  "dataset": "mnist",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 55,
+  "rounds": 50,
+  "local_steps": 32
+ },
+ {
+  "dataset": "mnist",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 56,
+  "rounds": 50,
+  "local_steps": 32
+ },
+ {
+  "dataset": "fmnist",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 55,
+  "rounds": 50,
+  "local_steps": 32
+ },
+ {
+  "dataset": "fmnist",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 56,
+  "rounds": 50,
+  "local_steps": 32
+ },
+ {
+  "dataset": "cifar10",
+  "variant": "fedavg",
+  "lr": 0.3,
+  "seed": 55,
+  "rounds": 100,
+  "local_steps": 32
+ },
+ {
+  "dataset": "cifar10",
+  "variant": "fedavg",
+  "lr": 0.3,
+  "seed": 56,
+  "rounds": 100,
+  "local_steps": 32
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "fedavg",
+  "lr": 0.3,
+  "seed": 55,
+  "rounds": 100,
+  "local_steps": 32
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "fedavg",
+  "lr": 0.3,
+  "seed": 56,
+  "rounds": 100,
+  "local_steps": 32
+ }
+]

@@ -1,0 +1,177 @@
+{
+  "selected_utc": "2026-11-07T07:39:11.592330+00:00",
+  "selected": {
+    "cifar10": {
+      "fedavg": {
+        "lr": 0.3,
+        "validation_accuracy": 0.43067226890756305,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.43067226890756305,
+        "tuning_identity": "361b3140d93e1a54bb6a7043d9c4489a91d4b3c930371f96d9a964460604eae6"
+      },
+      "fedprox": {
+        "lr": 0.3,
+        "validation_accuracy": 0.45328131252501,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.45328131252501,
+        "tuning_identity": "16ee2cb5e96644997d3e94f5a6f8ee10069751448d0143a8042a74596779094c"
+      },
+      "scaffold": {
+        "lr": 0.1,
+        "validation_accuracy": 0.413265306122449,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.413265306122449,
+        "tuning_identity": "e100bb1f3104506a9ad977d01156a65375355d2c634ffb6c4a3033e3241efdb6"
+      },
+      "dgc": {
+        "lr": 0.3,
+        "validation_accuracy": 0.5116046418567427,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.5116046418567427,
+        "tuning_identity": "97a0f5dfbccfdf4484bcf22d327e140eefe6a7c811f2f5e39a5599780a2d5464"
+      },
+      "fixed_topk": {
+        "lr": 0.3,
+        "validation_accuracy": 0.41626650660264103,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.41626650660264103,
+        "tuning_identity": "c4b6aa490770bc9ed4e3c3b8f0208d0ae5e7d0915cb63a04ca741fdcfccde2e6"
+      },
+      "prior": {
+        "lr": 0.3,
+        "validation_accuracy": 0.29631852741096437,
+        "personalized_validation_accuracy": 0.42286914765906364,
+        "selection_score": 0.42286914765906364,
+        "tuning_identity": "dbd19c46bcce0ca355a65e528027375479f728869bcb46deed26080548f30ce4"
+      },
+      "feddst": {
+        "lr": 0.3,
+        "validation_accuracy": 0.4216686674669868,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.4216686674669868,
+        "tuning_identity": "27eb46c2ad6a4abebc8f1f2609102124a847244b9d8525e54f50292a5002af41"
+      },
+      "proposed": {
+        "lr": 0.3,
+        "validation_accuracy": 0.4330732292917167,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.4330732292917167,
+        "tuning_identity": "e632fe2154b0d020605b9445a90ced5405cba9cb929af6be7cb15b4e5816d825"
+      },
+      "fixed_topk_ef": {
+        "lr": 0.3,
+        "validation_accuracy": 0.4261704681872749,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.4261704681872749,
+        "tuning_identity": "aa91e50b543806d8a6021b88c83343a83cdabf13428601e1708b15cc68b6556c"
+      },
+      "scheduled_topk_ef": {
+        "lr": 0.3,
+        "validation_accuracy": 0.43677470988395356,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.43677470988395356,
+        "tuning_identity": "d11de75c6d9544380022c7630c802f5757b7e09f4676e95a4dc9481af8223f4a"
+      },
+      "gap_sample": {
+        "lr": 0.3,
+        "validation_accuracy": 0.431672669067627,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.431672669067627,
+        "tuning_identity": "3154c5e7c1a7aa70b3c07889210fa169616cb8f74cadb326e9225402baac9edc"
+      }
+    },
+    "cifar100": {
+      "fedavg": {
+        "lr": 0.3,
+        "validation_accuracy": 0.1325530212084834,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.1325530212084834,
+        "tuning_identity": "9968e4f9f1b4f0c8bd3cbb4bebab65c5725206099155a7f97c896df21a7f5eca"
+      },
+      "fedprox": {
+        "lr": 0.3,
+        "validation_accuracy": 0.11994797919167667,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.11994797919167667,
+        "tuning_identity": "de802c06b3d4028b3f0afc1fbc0e1f0bbfc8d5f10b6ac64eb5abe2a295de5c6b"
+      },
+      "scaffold": {
+        "lr": 0.1,
+        "validation_accuracy": 0.10984393757503001,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.10984393757503001,
+        "tuning_identity": "63451d522add5c9154c1bb00f26690acbf54d94492c6528573f756d93c13854b"
+      },
+      "dgc": {
+        "lr": 0.3,
+        "validation_accuracy": 0.2026810724289716,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.2026810724289716,
+        "tuning_identity": "f1a5ce65e22a5825d04a1e2f3ffb457d2a8a7d08601c9402b26c78a1c533e8b9"
+      },
+      "fixed_topk": {
+        "lr": 0.3,
+        "validation_accuracy": 0.10714285714285714,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.10714285714285714,
+        "tuning_identity": "08a04856fa203c2fc63c133d435f5e88c1de029f6a53e2634c46796a688ecbfb"
+      },
+      "prior": {
+        "lr": 0.3,
+        "validation_accuracy": 0.023709483793517408,
+        "personalized_validation_accuracy": 0.05052020808323329,
+        "selection_score": 0.05052020808323329,
+        "tuning_identity": "fa04fc70a732e4537a21824e75f9d83eac17831db39abbd04e4236d71c77ed0c"
+      },
+      "feddst": {
+        "lr": 0.3,
+        "validation_accuracy": 0.09423769507803122,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.09423769507803122,
+        "tuning_identity": "7e80ff47d42c63fc8866e26a6304f3a44cbb97aed958ec4f15a534ae29352174"
+      },
+      "proposed": {
+        "lr": 0.3,
+        "validation_accuracy": 0.11174469787915166,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.11174469787915166,
+        "tuning_identity": "b3b5352f8ff36e39d882b1468225c5c72720c246edb3a13c174ed73e04d0ede7"
+      },
+      "fixed_topk_ef": {
+        "lr": 0.3,
+        "validation_accuracy": 0.11904761904761904,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.11904761904761904,
+        "tuning_identity": "f7bab6128c898d88bb1886215428458a8ea6d3173424c20a8c6f88e0f43b1f33"
+      },
+      "scheduled_topk_ef": {
+        "lr": 0.3,
+        "validation_accuracy": 0.11514605842336935,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.11514605842336935,
+        "tuning_identity": "59af0e1aee06e9d4ea2d98001dd02dfbfee70dd63199bba1d730d453efbfba51"
+      },
+      "gap_sample": {
+        "lr": 0.3,
+        "validation_accuracy": 0.11154461784713886,
+        "personalized_validation_accuracy": null,
+        "selection_score": 0.11154461784713886,
+        "tuning_identity": "c1a5370ec768c761cd45015f30eae7988975a2f65a9febc865cbf267475717fd"
+      }
+    }
+  },
+  "criterion": "Highest FINAL size-weighted client-holdout accuracy (personalized for PRIOR, global otherwise); lower LR breaks ties; no test access",
+  "failed_candidates": [
+    {
+      "job": {
+        "dataset": "cifar10",
+        "method": "scaffold",
+        "lr": 0.3,
+        "seed": 1001,
+        "periods": 20
+      },
+      "error": "FloatingPointError('Nonfinite local loss.')"
+    }
+  ],
+  "official_test_accessed_in_tuning": false
+}

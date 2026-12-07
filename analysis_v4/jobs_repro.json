@@ -1,0 +1,11 @@
+[
+ {
+  "dataset": "fmnist",
+  "variant": "fp16",
+  "lr": 0.1,
+  "seed": 52,
+  "rounds": 50,
+  "local_steps": 32,
+  "retention": 0.06449908535755218
+ }
+]

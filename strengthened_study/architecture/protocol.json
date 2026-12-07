@@ -1,0 +1,31 @@
+{
+  "dataset": "cifar10",
+  "model": "mlp",
+  "clients": 10,
+  "alpha": 0.5,
+  "participation": 1,
+  "variants": [
+    "proposed",
+    "gap_sample",
+    "fixed_topk_ef"
+  ],
+  "main_seeds": [
+    52,
+    53,
+    54
+  ],
+  "main_periods": 100,
+  "local_steps": 32,
+  "batch_size": 128,
+  "tuning_seed": 1001,
+  "tuning_method": "fedprox",
+  "tuning_periods": 20,
+  "learning_rates": [
+    0.03,
+    0.1,
+    0.3
+  ],
+  "selection": "Final size-weighted global holdout accuracy; lower LR tie-break. One shared setting for all three variants.",
+  "purpose": "Architecture sensitivity on the same CIFAR-10 task; not a high-capacity vision benchmark",
+  "source_sha256": "e83dbc4f82efeb91308d0d463d14a33d604c0af518e10ff0b354f0746a576b36"
+}

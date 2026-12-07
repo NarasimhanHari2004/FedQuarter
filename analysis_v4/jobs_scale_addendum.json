@@ -1,0 +1,131 @@
+[
+ {
+  "dataset": "cifar100",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 92,
+  "rounds": 50,
+  "local_steps": 64,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5,
+  "combo": "fp16_64",
+  "overrides": {
+   "wire_precision": "float16"
+  }
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 93,
+  "rounds": 50,
+  "local_steps": 64,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5,
+  "combo": "fp16_64",
+  "overrides": {
+   "wire_precision": "float16"
+  }
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 94,
+  "rounds": 50,
+  "local_steps": 64,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5,
+  "combo": "fp16_64",
+  "overrides": {
+   "wire_precision": "float16"
+  }
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 92,
+  "rounds": 100,
+  "local_steps": 32,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 93,
+  "rounds": 100,
+  "local_steps": 32,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 94,
+  "rounds": 100,
+  "local_steps": 32,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 92,
+  "rounds": 50,
+  "local_steps": 64,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 93,
+  "rounds": 50,
+  "local_steps": 64,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5
+ },
+ {
+  "dataset": "cifar100",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 94,
+  "rounds": 50,
+  "local_steps": 64,
+  "model": "wide_mlp",
+  "num_clients": 100,
+  "participation": 0.1,
+  "calibration": "first_active",
+  "eval_every": 5
+ }
+]

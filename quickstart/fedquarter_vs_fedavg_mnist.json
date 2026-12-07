@@ -1,0 +1,21 @@
+[
+ {
+  "dataset": "mnist",
+  "variant": "less_frequent",
+  "lr": 0.1,
+  "seed": 52,
+  "rounds": 25,
+  "local_steps": 64,
+  "overrides": {
+   "wire_precision": "float16"
+  }
+ },
+ {
+  "dataset": "mnist",
+  "variant": "fedavg",
+  "lr": 0.1,
+  "seed": 52,
+  "rounds": 50,
+  "local_steps": 32
+ }
+]

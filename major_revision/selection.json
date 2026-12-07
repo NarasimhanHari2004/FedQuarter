@@ -1,0 +1,93 @@
+{
+  "official_test_used": false,
+  "selected": {
+    "mnist": {
+      "fp16": {
+        "lr": 0.1,
+        "validation_score": 0.93440026673335,
+        "identity": "e041b8b7c7d6cc89366674bdc6022538e65a137a30decd1597ad448851d89e65"
+      },
+      "less_frequent": {
+        "lr": 0.1,
+        "validation_score": 0.9328998916395765,
+        "identity": "a444e4e1062ecd81bb37bd72e5b0f9403daec85deffa5d7ba42d46f6cebf3ee8"
+      },
+      "fixed_matched": {
+        "lr": 0.1,
+        "validation_score": 0.9317329332333083,
+        "identity": "0c958b7c652d3ce9b7c04efdcb2f1d22bb74bab924612fcb8b2b19983abe0af1"
+      },
+      "feddst80": {
+        "lr": 0.1,
+        "validation_score": 0.8983079103109111,
+        "identity": "a7bb803ae281b1373802c03c6df0825d9e71cbc385fefd3ce5329f55e71dd05e"
+      }
+    },
+    "fmnist": {
+      "fp16": {
+        "lr": 0.1,
+        "validation_score": 0.8256918972990998,
+        "identity": "1686ac7a60edb7b688b89ca769ab06baf8ee52db51cbe335733cd5acc52edd66"
+      },
+      "less_frequent": {
+        "lr": 0.1,
+        "validation_score": 0.8239413137712571,
+        "identity": "5a7638163ea5bce1b57f02890f369d9b908b965a50d27856cdea3261fc8ee173"
+      },
+      "fixed_matched": {
+        "lr": 0.1,
+        "validation_score": 0.8194398132710904,
+        "identity": "3435cabcf9cfccd03cc63a8876ff09b66218baad481e5c71a88d2683478fac99"
+      },
+      "feddst80": {
+        "lr": 0.1,
+        "validation_score": 0.7720073357785928,
+        "identity": "80bed4d366a5a1c2d26e79bdd3535297d0eabe54e04820eca38e239260879c38"
+      }
+    },
+    "cifar10": {
+      "fp16": {
+        "lr": 0.3,
+        "validation_score": 0.4557823129251701,
+        "identity": "bdf7b3548428f5d8d90a2545a27ea2bf592098a7977316afbf74cd2a4abfdad5"
+      },
+      "less_frequent": {
+        "lr": 0.3,
+        "validation_score": 0.4451780712284914,
+        "identity": "3c1ac1e3d016f613fa5f67f134fb0cf885f3f7cef3b3d4c0b3136090906646e8"
+      },
+      "fixed_matched": {
+        "lr": 0.3,
+        "validation_score": 0.42817126850740295,
+        "identity": "1089befc956cbbf4ce711be36bff9bd8d17fe568435241948605a7238ce50493"
+      },
+      "feddst80": {
+        "lr": 0.3,
+        "validation_score": 0.2661064425770308,
+        "identity": "e3a075fb292b482278cb460bd2fc2cb2f6215abe45f3d22ff492ffc49f9fb9b5"
+      }
+    },
+    "cifar100": {
+      "fp16": {
+        "lr": 0.3,
+        "validation_score": 0.1377551020408163,
+        "identity": "a5161c8be31e71172722822a71fcf63b9f94034b91d4984df90c8540a3f6f842"
+      },
+      "less_frequent": {
+        "lr": 0.3,
+        "validation_score": 0.13155262104841936,
+        "identity": "15028e0c2c64844fcd09c4d3cdf85edc34ad108794d949c12848ee947c7e786e"
+      },
+      "fixed_matched": {
+        "lr": 0.3,
+        "validation_score": 0.11634653861544618,
+        "identity": "0ba2dc06b67835d438ffb3f4248275f4bcd34fda74f3d4fd5108bb6a51f8ab1d"
+      },
+      "feddst80": {
+        "lr": 0.03,
+        "validation_score": 0.010104041616646658,
+        "identity": "8a549f3baed2d5b08519db7d152244e7a7291db731be19105c5a6fcf50abfcf1"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "benchmark_attempts": 241,
+  "expected_completed_benchmarks": 239,
+  "failures": [
+    {
+      "job": {
+        "method": "proposed",
+        "dataset": "cifar10",
+        "seed": 54,
+        "lr": 0.3,
+        "periods": 100,
+        "validation": false
+      },
+      "error": "FloatingPointError('Nonfinite local loss.')",
+      "stage": "architecture/main",
+      "status": "numerical_failure",
+      "reported_accuracy": null,
+      "console_file": "strengthened_study/architecture/main/console/proposed_lr0.3_seed54.log",
+      "console_sha256": "9a4facd405a2523fe6b2de6479fe7a5654408dc75837cea43540652bab8437cc"
+    },
+    {
+      "job": {
+        "method": "gap_sample",
+        "dataset": "cifar10",
+        "seed": 54,
+        "lr": 0.3,
+        "periods": 100,
+        "validation": false
+      },
+      "error": "FloatingPointError('Nonfinite local loss.')",
+      "stage": "architecture/main",
+      "status": "numerical_failure",
+      "reported_accuracy": null,
+      "console_file": "strengthened_study/architecture/main/console/gap_sample_lr0.3_seed54.log",
+      "console_sha256": "2beb75df07d142bb1dd4a9500749b256b17054197ed63c02207c7a40224e5e65"
+    }
+  ],
+  "source_sha256": "e83dbc4f82efeb91308d0d463d14a33d604c0af518e10ff0b354f0746a576b36",
+  "decision": "Retain the two originally observed nonfinite-loss outcomes. Do not retune, replace with another seed, assign invented accuracy, or average them as successful runs."
+}

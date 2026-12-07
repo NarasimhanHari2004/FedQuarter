@@ -1,0 +1,6 @@
+{
+  "lr": 0.1,
+  "validation_accuracy": 0.8247749249749917,
+  "tuning_identity": "fca6f8a88f259d194ecd2cad86f23b85b8013f5d96c90063ebb391582d43f00b",
+  "test_used": false
+}

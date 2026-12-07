@@ -1,0 +1,52 @@
+{
+  "version": "strengthened-study-v1",
+  "datasets": [
+    "cifar10",
+    "cifar100"
+  ],
+  "main_methods": [
+    "fedavg",
+    "fedprox",
+    "scaffold",
+    "dgc",
+    "fixed_topk",
+    "prior",
+    "feddst",
+    "proposed",
+    "fixed_topk_ef",
+    "scheduled_topk_ef",
+    "gap_sample"
+  ],
+  "learning_rate_candidates": [
+    0.03,
+    0.1,
+    0.3
+  ],
+  "tuning_seed": 1001,
+  "main_seeds": [
+    52,
+    53,
+    54
+  ],
+  "tuning_periods": 20,
+  "main_periods": 100,
+  "backward_steps_per_client_per_period": 32,
+  "dgc_syncs_per_period": 32,
+  "feddst_extra_backward_passes": "Up to one/client/period, counted separately",
+  "proposed_calibration": "One extra 32-step pass per client, counted separately",
+  "prior": "8 outer x 4 inner steps; 32 backward passes, repeated batches",
+  "learning_rate_schedule": "Cosine from base to .05 times base; horizon-specific",
+  "selection": "Highest FINAL size-weighted client-holdout accuracy (personalized for PRIOR, global otherwise); lower LR breaks ties; no test access",
+  "primary_endpoint": "Final configured period on full official test set; test opened only after tuning is locked",
+  "secondary_endpoints": "Accuracy against serialized two-way bytes and actual backward passes",
+  "batch_sampler": "Uniform with replacement, 128 examples/batch; every allocated training example eligible",
+  "data": "Original training data split 80/20 per client; no official test selection",
+  "model": "RGB LeNet-5; same architecture as historical but different work/sampling protocol",
+  "clients": 10,
+  "dirichlet_alpha": 0.5,
+  "participation": 1.0,
+  "scheduled_baseline": "Ruan two-level .15/.05/.15 retention schedule on local deltas with EF; fixed midpoint; adaptation, not original SGD reproduction",
+  "source_sha256": "e83dbc4f82efeb91308d0d463d14a33d604c0af518e10ff0b354f0746a576b36",
+  "batch_pipeline_sha256": "ddffb79b74d027bb0619b8d4a47a9079d6a15bcd9e23b1d4e46bea7ee0d8b79c",
+  "historical_results": "Previous 105 runs retained separately and never pooled"
+}

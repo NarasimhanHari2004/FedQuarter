@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+datasets/
+dataset_archives/
+# run records, released separately (see "Reproducing the paper")
+runs/
+console/
+# quick-start runs
+major_revision/quickstart_*/
+# LaTeX build files
+paper_v4/*.aux
+paper_v4/*.log
+paper_v4/*.out
+paper_v4/*.blg
+paper_v4/*.fls
+paper_v4/*.fdb_latexmk
+paper_v4/extended/
