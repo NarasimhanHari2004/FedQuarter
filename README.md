@@ -241,8 +241,4 @@ their own terms.
 
 ## Acknowledgments
 
-The authors thank Vellore Institute of Technology for supporting this work. As stated in the paper, OpenAI ChatGPT
-and Codex were used to develop and revise the experiment, analysis and plotting code, run the earlier experiments and
-assist earlier drafts. Anthropic Claude was used to audit the code against the paper, add the 8-bit codec to the
-runner, run the later experiments, recompute every reported number from the raw run records, draw the figures, and
-draft and revise the text. The authors reviewed all AI-assisted content and take full responsibility for it.
+The authors thank Vellore Institute of Technology for supporting this work.
